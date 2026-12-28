@@ -1,3 +1,4 @@
+734651160b7262585ce62c8e912cf006f12ab16917a2d213cfdec74c9fab79c9  ./.gitignore
 126c7ce48f8e1c13af45274cfc859f7113d800ae883dc62a051082b1d62bd120  ./ENVIRONMENT.md
 94487c8ba36f994510800e6f3b77589a2e8b274507c51deab88bcca70c048e5d  ./README.md
 ffeacad2de50fc220f7c9be25cc344e5e8c638d28d8c93e6f8577cedfe689dbc  ./RUN_LOG.md
@@ -83,7 +84,7 @@ c6babb49ec15eba9113b454353637242925d6b653930d2a36f5023ac6d9890b4  ./starter/util
 be2abd0f82779bde75a22aed5bec513dbe3a3feccc1c7a376ac70064e53a95bf  ./starter/utils/time.js
 c281e524b5324b949bbad0d4ef4a7013fd322203c9c839026ae49c8ee5dc5e8a  ./starter/utils/validate.js
 132eb40ebe8e571b2279c8ee9e357fc6f4b90d656f31d5ec25692895e4229d24  ./task/TASK.md
-59ccf14b44f6a88ba676dab5f0b155d77ab4460b8bfb9568724a2de2d1dfcf02  ./test_package.py
+cfac5daef523618a9ac4695741c62dde8845b528c403aa3ff12aa6592a961ff3  ./test_package.py
 88ac2a3aaa3db51e5b009c02539ba81086ab7c29f459b9a24a23f303f45de56a  ./verification-artifacts/matrix.json
 0753cc324ed87f8bd8da2aee79632ccc8b6552e095830eabc4bca0fb22a079f6  ./verifier/DESIGN.md
 b4d7abe2d0431ee0be8087bf478c5993256037856944c3a6b8fca950880c73a0  ./verifier/fixtures_hidden.json

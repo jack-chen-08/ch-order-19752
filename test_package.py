@@ -17,6 +17,7 @@
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -141,8 +142,23 @@ def test_sha256sums():
     assert os.path.isfile(p)
     with open(p, encoding="utf-8") as f:
         lines = [L for L in f if len(L.strip()) > 66]
-    total = sum(len(f) for _, _, f in os.walk(ROOT))
+    total = 0
+    disk = set()
+    for dp, dns, fns in os.walk(ROOT):
+        dns[:] = [d for d in dns if d not in (".git", "__pycache__", ".pytest_cache")]
+        for fn in fns:
+            rel = os.path.relpath(os.path.join(dp, fn), ROOT).replace(os.sep, "/")
+            if rel != "SHA256SUMS.txt":
+                disk.add(rel)
+        total += len(fns)
     assert len(lines) >= max(5, int(total * 0.5)), "哈希覆盖不足：%d / %d" % (len(lines), total)
+    listed = set()
+    for L in lines:
+        parts = L.strip().split(None, 1)
+        if len(parts) == 2:
+            listed.add(re.sub(r"^\./", "", parts[1].strip().lstrip("*")))
+    missing = sorted(disk - listed)
+    assert not missing, "这些文件没进 SHA256SUMS：%s" % missing[:10]
     proc = run(["sha256sum", "-c", "SHA256SUMS.txt"])
     assert proc.returncode == 0, proc.stdout[-800:] + proc.stderr[-400:]
 
