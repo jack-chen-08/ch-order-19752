@@ -1,0 +1,28 @@
+<view class="card">
+  <view class="title">确认预约</view>
+  <view class="row">
+    <text class="label">座位</text>
+    <text class="value">{{view.seatId}}</text>
+  </view>
+  <view class="row">
+    <text class="label">日期</text>
+    <text class="value">{{view.date}} {{view.startText}}</text>
+  </view>
+  <view class="row">
+    <text class="label">时长</text>
+    <text class="value">{{view.durationText}}</text>
+  </view>
+  <view class="row">
+    <text class="label">服务费</text>
+    <text class="value price">{{view.priceText}}</text>
+  </view>
+  <view wx:if="{{view.feeLines.length > 0}}" class="fee-lines">
+    <view class="fee-title">结算明细</view>
+    <view wx:for="{{view.feeLines}}" wx:key="*this" class="fee-line">{{item}}</view>
+  </view>
+  <view wx:if="{{view.errors.length > 0}}" class="fee-error">
+    <view wx:for="{{view.errors}}" wx:key="*this" class="fee-line">错误码：{{item}}</view>
+  </view>
+</view>
+
+<button class="primary" bindtap="onSubmit" disabled="{{!view.ok}}">提交预约</button>

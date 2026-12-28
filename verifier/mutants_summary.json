@@ -1,0 +1,84 @@
+{
+  "package": "19752",
+  "mutants_total": 6,
+  "caught": 6,
+  "mutants": [
+    {
+      "id": "m1_flat_rate",
+      "overlay": "verifier/mutants/m1_flat_rate",
+      "failed": 6,
+      "expect_fail": 6,
+      "caught": true,
+      "failed_ids": [
+        "C1-05",
+        "C1-06",
+        "C1-07",
+        "C1-08",
+        "C1-09",
+        "C1-10"
+      ],
+      "note": "计价只留一档费率，丢掉阶梯"
+    },
+    {
+      "id": "m2_release_strict_gt",
+      "overlay": "verifier/mutants/m2_release_strict_gt",
+      "failed": 4,
+      "expect_fail": 4,
+      "caught": true,
+      "failed_ids": [
+        "C3-02",
+        "C3-04",
+        "C3-06",
+        "C6-01"
+      ],
+      "note": "未签到释放用 > 而非 >=（10 分钟整不释放）"
+    },
+    {
+      "id": "m3_slots_closed",
+      "overlay": "verifier/mutants/m3_slots_closed",
+      "failed": 2,
+      "expect_fail": 2,
+      "caught": true,
+      "failed_ids": [
+        "C2-01",
+        "C2-02"
+      ],
+      "note": "时段表用闭区间，多出 22:00 档"
+    },
+    {
+      "id": "m4_migrate_used_pending",
+      "overlay": "verifier/mutants/m4_migrate_used_pending",
+      "failed": 2,
+      "expect_fail": 2,
+      "caught": true,
+      "failed_ids": [
+        "C5-02",
+        "C5-05"
+      ],
+      "note": "v1 used 映射成 pending"
+    },
+    {
+      "id": "m5_reschedule_no_lead",
+      "overlay": "verifier/mutants/m5_reschedule_no_lead",
+      "failed": 1,
+      "expect_fail": 1,
+      "caught": true,
+      "failed_ids": [
+        "C2-12"
+      ],
+      "note": "改约漏掉 30 分钟时限判据"
+    },
+    {
+      "id": "m6_no_roundup",
+      "overlay": "verifier/mutants/m6_no_roundup",
+      "failed": 2,
+      "expect_fail": 2,
+      "caught": true,
+      "failed_ids": [
+        "C1-11",
+        "C1-12"
+      ],
+      "note": "时长向下取整而非向上取整"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<view class="card">
+  <view class="title">选座</view>
+  <view class="muted">日期：{{date}}</view>
+  <view class="seat-row">
+    <view
+      wx:for="{{seats}}"
+      wx:key="id"
+      class="seat-chip {{item.id === activeSeatId ? 'seat-chip-on' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onTapSeat"
+    >
+      {{item.name}}
+    </view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="title">可预约时段</view>
+  <view class="slot-grid">
+    <view
+      wx:for="{{slotList}}"
+      wx:key="start"
+      class="slot-chip {{item.available ? '' : 'slot-chip-off'}}"
+      data-start="{{item.start}}"
+      bindtap="onTapSlot"
+    >
+      {{item.start}}–{{item.end}}
+    </view>
+  </view>
+  <view class="muted">灰色为已占时段，点击可选时段进入确认页</view>
+</view>

@@ -1,0 +1,216 @@
+{
+  "_note": "隐藏夹具：边界值表（13 档计价含 240/270/330 等中间档、28 档时段表与自定义时段、6 条状态词表、4 条 v1 历史订单样本、改约与自动释放样本、错误码表）。由 oracle.js 生成并冻结；run_verifier.js 启动时先与 oracle 重算结果交叉校验（不一致 exit 3）。TASK.md 只给规则口径与主档位数值，候选无法从题面之外的来源反推本表。",
+  "now": {
+    "date": "2031-03-10",
+    "minutes": 480
+  },
+  "pricing": [
+    {
+      "minutes": 30,
+      "billedMinutes": 30,
+      "raw": 150,
+      "total": 150,
+      "capped": false,
+      "lines": 1
+    },
+    {
+      "minutes": 45,
+      "billedMinutes": 60,
+      "raw": 300,
+      "total": 300,
+      "capped": false,
+      "lines": 1
+    },
+    {
+      "minutes": 60,
+      "billedMinutes": 60,
+      "raw": 300,
+      "total": 300,
+      "capped": false,
+      "lines": 1
+    },
+    {
+      "minutes": 90,
+      "billedMinutes": 90,
+      "raw": 450,
+      "total": 450,
+      "capped": false,
+      "lines": 1
+    },
+    {
+      "minutes": 120,
+      "billedMinutes": 120,
+      "raw": 600,
+      "total": 600,
+      "capped": false,
+      "lines": 1
+    },
+    {
+      "minutes": 150,
+      "billedMinutes": 150,
+      "raw": 700,
+      "total": 700,
+      "capped": false,
+      "lines": 2
+    },
+    {
+      "minutes": 180,
+      "billedMinutes": 180,
+      "raw": 800,
+      "total": 800,
+      "capped": false,
+      "lines": 2
+    },
+    {
+      "minutes": 210,
+      "billedMinutes": 210,
+      "raw": 900,
+      "total": 900,
+      "capped": false,
+      "lines": 2
+    },
+    {
+      "minutes": 240,
+      "billedMinutes": 240,
+      "raw": 1000,
+      "total": 1000,
+      "capped": false,
+      "lines": 2
+    },
+    {
+      "minutes": 270,
+      "billedMinutes": 270,
+      "raw": 1100,
+      "total": 1100,
+      "capped": false,
+      "lines": 2
+    },
+    {
+      "minutes": 300,
+      "billedMinutes": 300,
+      "raw": 1200,
+      "total": 1200,
+      "capped": false,
+      "lines": 2
+    },
+    {
+      "minutes": 330,
+      "billedMinutes": 330,
+      "raw": 1300,
+      "total": 1200,
+      "capped": true,
+      "lines": 3
+    },
+    {
+      "minutes": 360,
+      "billedMinutes": 360,
+      "raw": 1400,
+      "total": 1200,
+      "capped": true,
+      "lines": 3
+    }
+  ],
+  "slots": {
+    "count": 28,
+    "first": {
+      "start": "08:00",
+      "end": "08:30"
+    },
+    "last": {
+      "start": "21:30",
+      "end": "22:00"
+    },
+    "custom": {
+      "open": "09:00",
+      "close": "11:00",
+      "stepMinutes": 60,
+      "count": 2
+    }
+  },
+  "migration_states": [
+    {
+      "state": "booked",
+      "expect": "pending"
+    },
+    {
+      "state": "pending",
+      "expect": "pending"
+    },
+    {
+      "state": "used",
+      "expect": "checked_in"
+    },
+    {
+      "state": "checked_in",
+      "expect": "checked_in"
+    },
+    {
+      "state": "cancel",
+      "expect": "cancelled"
+    },
+    {
+      "state": "cancelled",
+      "expect": "cancelled"
+    }
+  ],
+  "migration_records": {
+    "booked_90": {
+      "schemaVersion": 1,
+      "id": "V1-20310308-0001",
+      "user": "U01",
+      "seat": "A-01",
+      "date": "2031-03-08",
+      "start": "09:00",
+      "duration": 90,
+      "state": "booked",
+      "createdAt": "2031-03-08T08:20"
+    },
+    "used_45_desk": {
+      "schemaVersion": 1,
+      "id": "V1-20310308-0002",
+      "user": "U02",
+      "desk": "B-02",
+      "date": "2031-03-08",
+      "start": "13:30",
+      "duration": 45,
+      "state": "used",
+      "createdAt": "2031-03-08T12:55"
+    },
+    "cancel_60": {
+      "schemaVersion": 1,
+      "id": "V1-20310309-0003",
+      "user": "U01",
+      "seat": "C-01",
+      "date": "2031-03-09",
+      "start": "16:00",
+      "duration": 60,
+      "state": "cancel",
+      "createdAt": "2031-03-09T15:10"
+    },
+    "no_created_at": {
+      "schemaVersion": 1,
+      "id": "V1-20310309-0004",
+      "user": "U01",
+      "seat": "A-02",
+      "date": "2031-03-09",
+      "start": "10:30",
+      "duration": 30,
+      "state": "booked"
+    }
+  },
+  "reschedule": {
+    "leadOk": 30,
+    "leadTooLate": 29
+  },
+  "autorelease": {
+    "notYet": 9,
+    "release": 10
+  },
+  "error_codes": {
+    "migration": [
+      "MIGRATE_BAD_RECORD",
+      "MIGRATE_MISSING_ID",
+      "MIGRATE_UNKNOWN_VERSION"
+    ]
+  }
+}

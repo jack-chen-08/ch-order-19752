@@ -1,0 +1,21 @@
+<view class="card">
+  <view class="title">确认预约</view>
+  <view class="row">
+    <text class="label">座位</text>
+    <text class="value">{{view.seatId}}</text>
+  </view>
+  <view class="row">
+    <text class="label">日期</text>
+    <text class="value">{{view.date}} {{view.startText}}</text>
+  </view>
+  <view class="row">
+    <text class="label">时长</text>
+    <text class="value">{{view.durationText}}</text>
+  </view>
+  <view class="row">
+    <text class="label">服务费</text>
+    <text class="value price">{{view.priceText}}</text>
+  </view>
+</view>
+
+<button class="primary" bindtap="onSubmit" disabled="{{!view.ok}}">提交预约</button>

@@ -1,0 +1,77 @@
+# 证据：case=initial_starter（初始工程）
+# base=starter overlay=无
+# 命令：node verifier/run_verifier.js <candidate> --json <out.json>
+# 期望 failed=35  实测 passed=20 failed=35 total=55  matched=True
+# 失败断言：C1-01, C1-03, C1-05, C1-06, C1-07, C1-08, C1-09, C1-10, C1-12, C2-01, C2-02, C2-04, C2-05, C2-06, C2-07, C2-08, C2-09, C2-10, C2-11, C2-12, C2-13, C3-01, C3-02, C3-03, C3-04, C3-05, C3-06, C4-01, C5-01, C5-02, C5-03, C5-04, C5-05, C6-01, C6-02
+
+# 19752 邻座自习室·需求变更 验收器（verifier/run_verifier.js）
+candidate_root: <工作目录>/candidate
+assertions: 55
+
+FAIL C1-01 quotePrice(30).total = 150（首 2 小时 3 元/小时，半小时 1.5 元）  :: total 期望 150，实际 300
+PASS C1-02 quotePrice(60).total = 300
+FAIL C1-03 quotePrice(90).total = 450  :: total 期望 450，实际 600
+PASS C1-04 quotePrice(120)：total 600 / capped=false / 明细 1 行
+FAIL C1-05 quotePrice(150).total = 700（超出 30 分钟按 2 元/小时）  :: total 期望 700，实际 900
+FAIL C1-06 quotePrice(180).total = 800  :: total 期望 800，实际 900
+FAIL C1-07 quotePrice(210).total = 900（隐藏边界）  :: total 期望 900，实际 1200
+FAIL C1-08 quotePrice(300)：raw = total = 1200 且 capped=false（恰好到顶不标记封顶）  :: raw 期望 1200，实际 1500
+FAIL C1-09 quotePrice(360)：raw 1400 / total 1200 / capped=true  :: raw 期望 1400，实际 1800
+FAIL C1-10 quotePrice(360) 明细 3 行，末行为封顶抵扣 −200 分  :: 明细行数 期望 3，实际 1
+PASS C1-11 quotePrice(45)：billedMinutes 60（不足 30 分钟按 30 分钟向上取整）、total 300
+FAIL C1-12 非法时长一律拒绝：0 / -30 / 390 / "60" 抛错；normalizeMinutes(31)=60、normalizeMinutes(360)=360  :: quotePrice(390) 应抛错，实际没有
+FAIL C2-01 buildSlots() 共 28 档，首档 08:00-08:30，末档 21:30-22:00（半开区间不含越界档）  :: 档数 期望 28，实际 29
+FAIL C2-02 buildSlots 跟随入参：09:00-11:00 步长 60 分钟 = 2 档（09:00 / 10:00）  :: 档数 期望 2，实际 3
+PASS C2-03 isSlotFree 半开区间相邻不重叠：09:00×2 档的订单不挡 10:00，也不误放 09:30；他座位不受影响
+FAIL C2-04 isSlotFree 只认 pending / checked_in：cancelled 不占位、checked_in 占位  :: cancelled 期望 true，实际 false
+FAIL C2-05 isSlotFree：expired（未签到释放）不占位  :: expired 期望 true，实际 false
+FAIL C2-06 isSlotFree 支持 ignoreOrderId：传自身 id 时忽略自己的占用，不传则算占用  :: 传 ignoreOrderId 期望 true，实际 false
+FAIL C2-07 rescheduleOrder 成功：changeCount=1、座位/时段/档数更新、rescheduleLog 记 from/to、createdAt 不重置  :: b.rescheduleOrder is not a function
+FAIL C2-08 改约后 price 按新档数重算：2 档 300 分 → 4 档 600 分  :: b.rescheduleOrder is not a function
+FAIL C2-09 改约后原时段自动释放：旧时段 isSlotFree=true、新时段 isSlotFree=false  :: b.rescheduleOrder is not a function
+FAIL C2-10 改约占位：目标被他人占用 → SEAT_TAKEN；目标与自己原时段重叠（忽略自身）→ 放行  :: 目标被他人占用 期望错误码 SEAT_TAKEN，实际 "b.rescheduleOrder is not a function"
+FAIL C2-11 每单只允许改约 1 次：第二次改约 → RESCHEDULE_LIMIT  :: b.rescheduleOrder is not a function
+FAIL C2-12 改约时限：距开始恰好 30 分钟允许，29 分钟 → RESCHEDULE_TOO_LATE  :: b.rescheduleOrder is not a function
+FAIL C2-13 改约其它拒绝分支：目标与自身完全相同 → RESCHEDULE_NOOP；非 pending → ORDER_NOT_PENDING；目标越界 / 档数越界 → OUT_OF_HOURS / BAD_SLOT_COUNT  :: 目标相同 期望错误码 RESCHEDULE_NOOP，实际 "b.rescheduleOrder is not a function"
+FAIL C3-01 下单后 9 分钟未签到：不释放（状态仍 pending、released 为空）  :: mod(...).releaseExpired is not a function
+FAIL C3-02 下单后恰好 10 分钟未签到：释放为 expired 并写 expiredAt  :: mod(...).releaseExpired is not a function
+FAIL C3-03 已签到 / 已取消的单不释放（放很久也不动）  :: mod(...).releaseExpired is not a function
+FAIL C3-04 自动释放幂等：二次调用不重复释放、不改写 expiredAt  :: b.releaseExpired is not a function
+FAIL C3-05 releaseExpired 不修改入参：原数组原对象仍是 pending，返回新数组  :: mod(...).releaseExpired is not a function
+FAIL C3-06 释放后座位可约：释放前 isSlotFree=false，释放后 isSlotFree=true  :: b.releaseExpired is not a function
+FAIL C4-01 buildOrdersPage 先跑自动释放再列有效单：返回 released / releasedCount / 已回写的 all  :: released 期望 ["P-1"]，实际 []
+PASS C4-02 buildOrdersPage：pending + checked_in 都展示，statusText 中文、priceText 金额、按时间升序
+PASS C4-03 buildOrdersPage 空输入不崩：orders/released 空数组、releasedCount 0
+FAIL C5-01 migrateV1Order 基础映射：user→userId / seat→seatId / start→startSlot / duration 90→slotCount 3 / state booked→pending / createdAt 字符串归一 / 价格按 v2 重算  :: 模块缺失或加载失败 utils/migration.js（Cannot find module '<工作目录>/candidate/utils/migration.js'）
+FAIL C5-02 state 词表全覆盖：booked/pending→pending、used/checked_in→checked_in、cancel/cancelled→cancelled  :: 模块缺失或加载失败 utils/migration.js（Cannot find module '<工作目录>/candidate/utils/migration.js'）
+FAIL C5-03 迁移幂等：已是 v2 的对象原样返回，不重算价格、不改字段  :: 模块缺失或加载失败 utils/migration.js（Cannot find module '<工作目录>/candidate/utils/migration.js'）
+FAIL C5-04 迁移错误码：未知版本 → MIGRATE_UNKNOWN_VERSION；缺 id → MIGRATE_MISSING_ID；非对象 → MIGRATE_BAD_RECORD  :: 模块缺失或加载失败 utils/migration.js（Cannot find module '<工作目录>/candidate/utils/migration.js'）
+FAIL C5-05 迁移边界：duration 45→slotCount 2；duration 缺失→1；desk 可当 seat；createdAt 缺失回落当日 08:00 不崩  :: 模块缺失或加载失败 utils/migration.js（Cannot find module '<工作目录>/candidate/utils/migration.js'）
+FAIL C6-01 无硬编码：改 rules.PRICING 费率/封顶、改 AUTORELEASE.noShowMinutes 后行为立刻跟随（且 pricing.js 源码不含金额字面量）  :: rules.AUTORELEASE 缺失
+FAIL C6-02 配置与页面契约：rules 五组键齐备、app.json 3 页 2 tab、confirm.wxml 有 feeLines、orders.wxml 有已释放分区  :: rules.RESCHEDULE 缺失
+PASS R-01 time 往返一致 16 组，非法时刻抛错
+PASS R-02 minutesBetween 跨天差值正确（2031-03-09 23:30 → 2031-03-10 00:15 = 45）
+PASS R-03 formatDurationText：90 → 1 小时 30 分；60 → 1 小时；30 → 30 分钟
+PASS R-04 overlaps 半开区间：[09:00,10:00) 与 [10:00,11:00) 不重叠，与 [09:30,10:30) 重叠
+PASS R-05 createOrder 返回字段齐全：id/userId/seatId/date/startSlot/slotCount/status/createdAt/price.total
+PASS R-06 createOrder 拒绝非法参数：缺 date → BAD_DATE；slotCount 0/13 → BAD_SLOT_COUNT；startSlot 08:15 → UNALIGNED_SLOT；"7:30" → BAD_SLOT
+PASS R-07 validateBooking 并报多错且去重：空输入给 4 个码（BAD_DATE / BAD_SEAT / BAD_SLOT_COUNT / BAD_SLOT）
+PASS R-08 validateBooking 时段边界：21:30×1 合法；21:30×2 → OUT_OF_HOURS；07:30 含 OUT_OF_HOURS（并在当日 now 之后另记 SLOT_IN_PAST）
+PASS R-09 validateBooking 过去值：昨天 → DATE_IN_PAST；当日 08:00 当 now=08:00 → SLOT_IN_PAST；08:30 合法
+PASS R-10 签到窗口：提前 30 分钟可签、提前 31 分钟 → CHECKIN_TOO_EARLY；迟到 15 分钟可签、迟到 16 分钟 → CHECKIN_TOO_LATE
+PASS R-11 checkInOrder 非 pending → ORDER_NOT_PENDING；cancelOrder 已签到 → CANCEL_NOT_ALLOWED
+PASS R-12 cancelOrder：pending → cancelled 且带 cancelledAt；已取消单再取消 → ORDER_ALREADY_CLOSED
+PASS R-13 listMyOrders：只列同 userId 的 pending/checked_in，按 date → startSlot 升序
+PASS R-14 演示数据完整：6 座位（id/name/zone 齐全）、3 条 v2 示例订单、3 条 v1 历史订单
+
+## 分类得分
+C1  C1 阶梯计价与封顶  3/12  权重 22  得分 5.50
+C2  C2 时段表/占位/改约  1/13  权重 18  得分 1.38
+C3  C3 未签到自动释放  0/6  权重 12  得分 0.00
+C4  C4 我的预约页  2/3  权重 8  得分 5.33
+C5  C5 v1 历史订单迁移  0/5  权重 12  得分 0.00
+C6  C6 参数化与契约  0/2  权重 6  得分 0.00
+R  R 既有功能回归  14/14  权重 22  得分 22.00
+
+## 汇总
+total=55 passed=20 failed=35 score=34.22 resolved=NO

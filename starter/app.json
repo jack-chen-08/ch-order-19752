@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/seats/seats",
+    "pages/confirm/confirm",
+    "pages/orders/orders"
+  ],
+  "window": {
+    "navigationBarTitleText": "邻座自习室",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f7f5"
+  },
+  "tabBar": {
+    "color": "#8a8a8a",
+    "selectedColor": "#2f7d5d",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/seats/seats", "text": "选座" },
+      { "pagePath": "pages/orders/orders", "text": "我的预约" }
+    ]
+  },
+  "style": "v2"
+}

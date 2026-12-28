@@ -1,0 +1,18 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.label {
+  color: #8a8a8a;
+}
+
+.value {
+  color: #222222;
+}
+
+.price {
+  color: #2f7d5d;
+  font-weight: 600;
+}

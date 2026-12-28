@@ -1,0 +1,37 @@
+.seat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.seat-chip {
+  padding: 12rpx 24rpx;
+  border-radius: 12rpx;
+  background: #f0f1ee;
+  color: #444444;
+}
+
+.seat-chip-on {
+  background: #2f7d5d;
+  color: #ffffff;
+}
+
+.slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin: 16rpx 0;
+}
+
+.slot-chip {
+  padding: 10rpx 16rpx;
+  border-radius: 10rpx;
+  background: #eef4f0;
+  font-size: 24rpx;
+}
+
+.slot-chip-off {
+  background: #ececec;
+  color: #b0b0b0;
+}

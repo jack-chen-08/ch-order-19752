@@ -1,0 +1,41 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.label {
+  color: #8a8a8a;
+}
+
+.value {
+  color: #222222;
+}
+
+.price {
+  color: #2f7d5d;
+  font-weight: 600;
+}
+
+.fee-lines {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #eeeeee;
+}
+
+.fee-title {
+  font-size: 26rpx;
+  color: #8a8a8a;
+  margin-bottom: 8rpx;
+}
+
+.fee-line {
+  font-size: 24rpx;
+  color: #444444;
+  line-height: 1.6;
+}
+
+.fee-error {
+  margin-top: 16rpx;
+  color: #b3412f;
+}
